@@ -1,49 +1,37 @@
 import 'package:flutter/material.dart';
-import 'package:mobileapp_alert_app/index.dart';
 
 class Pill extends StatelessWidget {
-  final String title;
-	final Color? backgroundColor;
-  final VoidCallback onPressed;
-	bool isSelected = false;
-
-  Pill({
-		super.key,
-		required this.title,
-		required this.onPressed,
-		required this.backgroundColor,
-		this.isSelected = false,
+  const Pill({
+    super.key,
+    required this.title,
+    required this.onPressed,
+    required this.backgroundColor,
+    this.isSelected = false,
   });
+
+  final String title;
+  final Color? backgroundColor;
+  final VoidCallback onPressed;
+  final bool isSelected;
 
   @override
   Widget build(BuildContext context) {
-	return Column(
-		mainAxisSize: MainAxisSize.min,
-	  children: [
-	    ElevatedButton(
-	      onPressed: onPressed,
-	      style: ElevatedButton.styleFrom(
-	    	backgroundColor: backgroundColor,
-	    	foregroundColor: Colors.white,
-	    	padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-	    	shape: const StadiumBorder(),
-	      ),
-	      child: CustomText(text: title, fontSize: BrandValues.defaultSmallFontSize, textColor: BrandColors.white),
-	    ),
-		isSelected ? const SizedBox(height: 4) : const SizedBox.shrink(),
-		isSelected ?
-		ShaderMask(
-		  shaderCallback: (bounds) => const LinearGradient(
-		    colors: [Colors.transparent, BrandColors.secondaryColorDark, Colors.transparent],
-		    stops: [0.0, 0.5, 1.0],
-		  ).createShader(bounds),
-		  child: Container(
-		    height: 1,
-				width: 40,
-		    color: Colors.white,
-		  ),
-		) : const SizedBox.shrink(),
-  ],
-	);
+    return Semantics(
+      selected: isSelected,
+      child: TextButton(
+        onPressed: onPressed,
+        style: TextButton.styleFrom(
+          backgroundColor: isSelected ? const Color(0xFF245EEA) : Colors.white,
+          foregroundColor: isSelected ? Colors.white : const Color(0xFF61718F),
+          minimumSize: const Size(0, 38),
+          padding: const EdgeInsets.symmetric(horizontal: 13),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: BorderSide(color: isSelected ? const Color(0xFF245EEA) : const Color(0xFFE3EAF6)),
+          ),
+        ),
+        child: Text(title, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 0.3)),
+      ),
+    );
   }
 }

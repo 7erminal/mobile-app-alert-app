@@ -14,22 +14,35 @@ class NotificationsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (notifications.isEmpty) {
-      return const Center(
-        child: Text(
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(18),
+              decoration: const BoxDecoration(color: Color(0xFFEAF1FF), shape: BoxShape.circle),
+              child: const Icon(Icons.notifications_none_rounded, color: Color(0xFF4778E7), size: 30),
+            ),
+            const SizedBox(height: 14),
+            const Text(
           'No notifications available',
           style: TextStyle(
-            color: Color(0xFF8B6B6B),
+            color: Color(0xFF657795),
             fontWeight: FontWeight.w600,
           ),
+            ),
+            const SizedBox(height: 6),
+            const Text('Items will appear here when available', style: TextStyle(color: Color(0xFF94A2B9), fontSize: 12)),
+          ],
         ),
       );
     }
 
     return ListView.separated(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      padding: const EdgeInsets.fromLTRB(18, 8, 18, 20),
       itemCount: notifications.length,
       separatorBuilder: (_, __) =>
-          const Divider(height: 0.8, color: Color(0xFFF1DCDC)),
+          const SizedBox(height: 10),
       itemBuilder: (context, index) {
         final alert = notifications[index];
         final dismissKey =
@@ -81,8 +94,14 @@ class _NotificationTile extends StatelessWidget {
     final String severity = alert.severityLevel ?? 'LOW';
     final Color severityColor = _severityColor(severity);
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFE8EEF8)),
+        boxShadow: const [BoxShadow(color: Color(0x0C1C438A), blurRadius: 14, offset: Offset(0, 5))],
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -115,7 +134,7 @@ class _NotificationTile extends StatelessWidget {
                         style: const TextStyle(
                           fontWeight: FontWeight.w800,
                           fontSize: 16,
-                          color: Color(0xFF2A1717),
+                          color: Color(0xFF182B4D),
                         ),
                       ),
                     ),
@@ -123,7 +142,7 @@ class _NotificationTile extends StatelessWidget {
                     Text(
                       alert.alertDate ?? '',
                       style: const TextStyle(
-                        color: Color(0xFFAA7F7F),
+                        color: Color(0xFF92A0B8),
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
@@ -135,7 +154,7 @@ class _NotificationTile extends StatelessWidget {
                   alert.alertDescription ?? '',
                   style: const TextStyle(
                     height: 1.35,
-                    color: Color(0xFF614141),
+                    color: Color(0xFF61718C),
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -143,7 +162,7 @@ class _NotificationTile extends StatelessWidget {
                 Text(
                   'Affiliate ${alert.affiliateCode ?? '-'}  •  $severity',
                   style: const TextStyle(
-                    color: Color(0xFFC24545),
+                    color: Color(0xFF426ED1),
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                   ),

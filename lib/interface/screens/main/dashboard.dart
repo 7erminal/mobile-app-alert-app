@@ -210,13 +210,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
 	Widget build(BuildContext context) {
 		systemBloc = Provider.of<SystemBloc>(context);
 		final Size size = MediaQuery.of(context).size;
-		final double topPanelHeight = size.height * 0.35;
+		final double topPanelHeight = (size.height * 0.35).clamp(260.0, 330.0);
 
 		return RefreshIndicator(
 			key: refreshKey,
 			onRefresh: refreshDetails,
 			child: Scaffold(
-				backgroundColor: const Color(0xFFFDEDED),
+				backgroundColor: const Color(0xFFF4F7FD),
 				body: SizedBox(
 					width: size.width,
 					height: size.height,
@@ -251,7 +251,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 				gradient: LinearGradient(
 					begin: Alignment.topLeft,
 					end: Alignment.bottomRight,
-					colors: [BrandColors.primaryColor, BrandColors.secondaryColor],
+					colors: [Color(0xFF123B9D), Color(0xFF2468E8), Color(0xFF16A8D5)],
 				),
 			),
 			child: Stack(
@@ -269,20 +269,29 @@ class _DashboardScreenState extends State<DashboardScreen> {
 						),
 					),
 					SafeArea(
+						bottom: false,
 						child: Padding(
 							padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
 							child: Column(
 								crossAxisAlignment: CrossAxisAlignment.start,
 								children: [
-									Align(
-										alignment: Alignment.centerRight,
-										child: Container(
+									Row(
+										children: [
+											const Expanded(child: Column(
+												crossAxisAlignment: CrossAxisAlignment.start,
+												children: [
+													Text('SUPPORT OVERVIEW', style: TextStyle(color: Color(0xFFBBD9FF), fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1.3)),
+													SizedBox(height: 4),
+													Text('Dashboard', style: TextStyle(color: Colors.white, fontSize: 23, fontWeight: FontWeight.w800, letterSpacing: -0.5)),
+												],
+											)),
+											Container(
 											height: 40,
 											padding: const EdgeInsets.symmetric(horizontal: 12),
 											decoration: BoxDecoration(
 												borderRadius: BorderRadius.circular(24),
 												border:
-												Border.all(color: BrandColors.white, width: 1.2),
+												Border.all(color: BrandColors.white.withValues(alpha: 0.4), width: 1.0),
 											),
 											child: DropdownButtonHideUnderline(
 												child: DropdownButton<String>(
@@ -310,6 +319,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 												),
 											),
 										),
+										],
 									),
 									const SizedBox(height: 12),
 									Row(
@@ -369,7 +379,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 	Widget _buildAlertsPanel(BuildContext context) {
 		return Container(
 			decoration: const BoxDecoration(
-				color: BrandColors.white,
+				color: Color(0xFFF7F9FE),
 				borderRadius: BorderRadius.only(
 					topLeft: Radius.circular(34),
 					topRight: Radius.circular(34),
@@ -387,13 +397,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
 						Padding(
 							padding: const EdgeInsets.symmetric(horizontal: 22),
 							child: Text(
-								'Alerts',
+								selectedMode == 'Notifications' ? 'Recent alerts' : 'Analysis alerts',
 								style: Theme.of(context).textTheme.titleLarge?.copyWith(
 									fontWeight: FontWeight.w800,
-									color: const Color(0xFF6A0707),
+									color: const Color(0xFF14264B),
 								),
 							),
 						),
+						const Padding(padding: EdgeInsets.fromLTRB(22, 4, 22, 8), child: Text('Filter by severity', style: TextStyle(color: Color(0xFF7889A6), fontSize: 12, fontWeight: FontWeight.w500))),
 						Row(
 							children: [
 								const Spacer(),
@@ -482,10 +493,13 @@ class _MetricBlock extends StatelessWidget {
 			children: [
 				Text(
 					value,
+					maxLines: 1,
+					overflow: TextOverflow.ellipsis,
+					textAlign: TextAlign.center,
 					style: TextStyle(
 						color: BrandColors.white,
 						fontWeight: FontWeight.w900,
-						fontSize: fontSize ?? 34,
+						fontSize: fontSize ?? 28,
 						height: 1,
 					),
 				),
@@ -526,16 +540,14 @@ class _TopPanelPill extends StatelessWidget {
 				padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
 				decoration: BoxDecoration(
 					color:
-					isSelected ? BrandColors.mediumLightGrey : BrandColors.white,
+					isSelected ? BrandColors.white : BrandColors.white.withValues(alpha: 0.15),
 					borderRadius: BorderRadius.circular(22),
 				),
 				child: Center(
 					child: Text(
 						label,
 						style: TextStyle(
-							color: !isSelected
-									? BrandColors.black
-									: BrandColors.secondaryColor,
+							color: isSelected ? BrandColors.secondaryColor : BrandColors.white,
 							fontWeight: FontWeight.w700,
 							fontSize: 12,
 						),
