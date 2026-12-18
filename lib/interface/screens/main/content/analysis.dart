@@ -14,22 +14,35 @@ class AnalysisPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (alerts.isEmpty) {
-      return const Center(
-        child: Text(
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(18),
+              decoration: const BoxDecoration(color: Color(0xFFEAF1FF), shape: BoxShape.circle),
+              child: const Icon(Icons.notifications_none_rounded, color: Color(0xFF4778E7), size: 30),
+            ),
+            const SizedBox(height: 14),
+            const Text(
           'No analysis alerts available',
           style: TextStyle(
-            color: Color(0xFF8B6B6B),
+            color: Color(0xFF657795),
             fontWeight: FontWeight.w600,
           ),
+            ),
+            const SizedBox(height: 6),
+            const Text('Items will appear here when available', style: TextStyle(color: Color(0xFF94A2B9), fontSize: 12)),
+          ],
         ),
       );
     }
 
     return ListView.separated(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      padding: const EdgeInsets.fromLTRB(18, 8, 18, 20),
       itemCount: alerts.length,
       separatorBuilder: (_, __) =>
-          const Divider(height: 0.8, color: Color(0xFFF1DCDC)),
+          const SizedBox(height: 10),
       itemBuilder: (context, index) {
         final alert = alerts[index];
         final dismissKey = "${alert.title ?? "analysis"}_$index";
@@ -76,8 +89,14 @@ class _AlertTile extends StatelessWidget {
             ? Colors.orangeAccent.withValues(alpha: 0.45)
             : Colors.blueAccent.withValues(alpha: 0.45);
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFE8EEF8)),
+        boxShadow: const [BoxShadow(color: Color(0x0C1C438A), blurRadius: 14, offset: Offset(0, 5))],
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -110,7 +129,7 @@ class _AlertTile extends StatelessWidget {
                         style: const TextStyle(
                           fontWeight: FontWeight.w800,
                           fontSize: 16,
-                          color: Color(0xFF2A1717),
+                          color: Color(0xFF182B4D),
                         ),
                       ),
                     ),
@@ -118,7 +137,7 @@ class _AlertTile extends StatelessWidget {
                     const Text(
                       "--",
                       style: TextStyle(
-                        color: Color(0xFFAA7F7F),
+                        color: Color(0xFF92A0B8),
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
@@ -130,7 +149,7 @@ class _AlertTile extends StatelessWidget {
                   alert.alert ?? "",
                   style: const TextStyle(
                     height: 1.35,
-                    color: Color(0xFF614141),
+                    color: Color(0xFF61718C),
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -138,7 +157,7 @@ class _AlertTile extends StatelessWidget {
                 Text(
                   '${alert.affiliateCode?.toUpperCase()}  •  ${alert.severity ?? "--"}',
                   style: const TextStyle(
-                    color: Color(0xFFC24545),
+                    color: Color(0xFF426ED1),
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                   ),

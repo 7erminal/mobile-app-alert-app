@@ -41,8 +41,8 @@ class _HomeShellState extends State<HomeShell> {
             setState(() => _selectedIndex = index);
           },
           backgroundColor: BrandColors.white,
-          indicatorColor: BrandColors.primaryColor.withValues(alpha: 0.16),
-          height: 68,
+          indicatorColor: const Color(0xFFE7EFFF),
+          height: 72,
           labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
           destinations: const [
             NavigationDestination(

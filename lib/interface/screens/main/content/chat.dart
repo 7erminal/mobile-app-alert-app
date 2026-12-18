@@ -63,7 +63,7 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFDEDED),
+      backgroundColor: const Color(0xFFF4F7FD),
       body: ListenableBuilder(
         listenable: chatBloc,
         builder: (context, _) {
@@ -105,7 +105,7 @@ class _ChatScreenState extends State<ChatScreen> {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [BrandColors.primaryColor, BrandColors.secondaryColor],
+          colors: [Color(0xFF123B9D), Color(0xFF2468E8), Color(0xFF16A8D5)],
         ),
       ),
       child: SafeArea(
@@ -208,7 +208,7 @@ class _ChatScreenState extends State<ChatScreen> {
           const Text(
             "Try asking",
             style: TextStyle(
-              color: Color(0xFF8B6B6B),
+              color: Color(0xFF7183A0),
               fontSize: 12,
               fontWeight: FontWeight.w600,
             ),
@@ -227,7 +227,7 @@ class _ChatScreenState extends State<ChatScreen> {
                           vertical: 9,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF0F5F5),
+                          color: const Color(0xFFF1F5FD),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
                             color: BrandColors.primaryColor.withValues(
@@ -286,7 +286,7 @@ class _ChatScreenState extends State<ChatScreen> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 14),
               decoration: BoxDecoration(
-                color: const Color(0xFFF0F5F5),
+                color: const Color(0xFFF1F5FD),
                 borderRadius: BorderRadius.circular(24),
               ),
               child: TextField(
@@ -319,7 +319,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [BrandColors.primaryColor, BrandColors.secondaryColor],
+                  colors: [Color(0xFF123B9D), Color(0xFF2468E8), Color(0xFF16A8D5)],
                 ),
                 shape: BoxShape.circle,
                 boxShadow: [
@@ -368,7 +368,7 @@ class _MessageBubble extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [BrandColors.primaryColor, BrandColors.secondaryColor],
+                  colors: [Color(0xFF123B9D), Color(0xFF2468E8), Color(0xFF16A8D5)],
                 ),
                 shape: BoxShape.circle,
               ),
@@ -384,7 +384,7 @@ class _MessageBubble extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 11),
               decoration: BoxDecoration(
-                color: isUser ? BrandColors.secondaryColor : const Color(0xFFF0F5F5),
+                color: isUser ? BrandColors.secondaryColor : const Color(0xFFF1F5FD),
                 borderRadius: BorderRadius.only(
                   topLeft: const Radius.circular(18),
                   topRight: const Radius.circular(18),
@@ -395,7 +395,7 @@ class _MessageBubble extends StatelessWidget {
               child: Text(
                 content,
                 style: TextStyle(
-                  color: isUser ? BrandColors.white : const Color(0xFF2A1717),
+                  color: isUser ? BrandColors.white : const Color(0xFF182B4D),
                   fontSize: 15,
                   height: 1.4,
                   fontWeight: FontWeight.w500,
@@ -449,7 +449,7 @@ class _TypingBubbleState extends State<_TypingBubble>
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [BrandColors.primaryColor, BrandColors.secondaryColor],
+                colors: [Color(0xFF123B9D), Color(0xFF2468E8), Color(0xFF16A8D5)],
               ),
               shape: BoxShape.circle,
             ),
@@ -463,7 +463,7 @@ class _TypingBubbleState extends State<_TypingBubble>
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
             decoration: const BoxDecoration(
-              color: Color(0xFFF0F5F5),
+              color: Color(0xFFF1F5FD),
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(18),
                 topRight: Radius.circular(18),
